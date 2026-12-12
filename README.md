@@ -36,6 +36,37 @@ Targets: `openai-strict`, `anthropic-strict` and `gemini-openapi` (function `par
 
 Some fixes lose information, such as moving `minLength` into the description. Those only run with `allow_lossy=True`.
 
+In a test suite:
+
+```python
+from structured_output_compat import assert_compatible
+
+def test_schema():
+    assert_compatible(MyModel, "openai-strict", "anthropic-strict")
+```
+
+Claude also limits all strict tools in one request together. `check_request` counts them:
+
+```python
+from structured_output_compat.budgets import check_request
+
+check_request([tool["input_schema"] for tool in tools])
+```
+
+## Use it from the shell
+
+```bash
+structured-output-compat check schema.json                         # all targets
+structured-output-compat check myapp.models:User --target openai-strict
+structured-output-compat fix schema.json --target gemini-openapi --allow-lossy
+```
+
+Exit codes: `0` ok, `1` problems found or left, `2` bad input.
+
+## Limits
+
+The rules come from the providers' docs, checked on 2026-12-12. Providers change them, so a clean result is not a guarantee. The tool never calls an API.
+
 ## License
 
 MIT
