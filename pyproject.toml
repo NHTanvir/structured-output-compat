@@ -11,5 +11,8 @@ license = "MIT"
 requires-python = ">=3.11"
 keywords = ["json-schema", "structured-output", "openai", "gemini", "claude", "pydantic"]
 
+[project.scripts]
+structured-output-compat = "structured_output_compat.cli:main"
+
 [project.urls]
 Repository = "https://github.com/NHTanvir/structured-output-compat"
