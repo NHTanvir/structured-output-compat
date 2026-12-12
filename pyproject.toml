@@ -1,0 +1,15 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "structured-output-compat"
+version = "0.1.0"
+description = "structured-output-compat is a Python library and CLI that checks and fixes JSON Schemas for OpenAI, Gemini and Claude."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+keywords = ["json-schema", "structured-output", "openai", "gemini", "claude", "pydantic"]
+
+[project.urls]
+Repository = "https://github.com/NHTanvir/structured-output-compat"
